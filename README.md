@@ -1,9 +1,11 @@
 # Muévete con Guali (Versión Web)
 
 ![Estado](https://img.shields.io/badge/Estado-Completado%20(v1.0)-brightgreen?style=flat-square)
-![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+
+> **Jugar en vivo:** [Probar Aventura con Guali en el navegador](https://canahuii.github.io/muevete-con-guali-web/)
 
 > **Origen del Proyecto:** Esta aplicación nace como una migración a tecnologías web (HTML, CSS y JavaScript puro) de mi proyecto universitario desarrollado originalmente en **Java (Swing)** para el curso de *Programación 1* en la Universidad Mariano Gálvez de Guatemala (UMG).  
 > **Versión original de escritorio:** [Muévete con Guali (Java Swing)](https://github.com/canahuii/muevete_con_guali)
