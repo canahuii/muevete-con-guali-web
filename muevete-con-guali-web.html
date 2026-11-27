@@ -1,6 +1,6 @@
 <!DOCTYPE html> <html>
     <head>
-        <title>Juego-robot</title>
+        <title>Aventura con Guali</title>
         <meta charset="utf-8">
         <link rel="stylesheet" href="estilo_robot.css" type="text/css">
     </head>
@@ -10,7 +10,9 @@
             document.addEventListener("DOMContentLoaded", reiniciar )
         </script>
         <header>
-            Desplazamiento robot
+            Aventura con Guali
+            
+            <button id="btn-ayuda" class="btn-ayuda" title="Ver instrucciones" aria-label="Ayuda">?</button>
         </header>
         <main>
 
@@ -19,29 +21,30 @@
                         <caption>Tabla de movimientos</caption>
                         <tr>
 
-                            <td colspan="2" id="avanzar"  onclick="agregar('figuras/direccion/adelante.png'); agregarMov(1)">avanzar</td>
+                            <td colspan="2" id="avanzar"  onclick="agregar('figuras/direccion/adelante.png'); agregarMov(1)">Avanzar</td>
                         </tr>
                         <tr>
                             <td colspan="2">&nbsp;</td>
                         </tr>
                         <tr>
-                            <td colspan="2" id="izquierda" onclick= "agregar('figuras/direccion/izquierda.png'); agregarMov(3)" >izquierda</td>
+                            <td colspan="2" id="izquierda" onclick= "agregar('figuras/direccion/izquierda.png'); agregarMov(3)" >Izquierda</td>
                         </tr>
                         <tr>
                             <td colspan="2">&nbsp;</td>
 
                         </tr>
                         <tr>
-                            <td colspan="2" id="derecha" onclick="agregar('figuras/direccion/derecha.png'); agregarMov(2)">derecha</td>
+                            <td colspan="2" id="derecha" onclick="agregar('figuras/direccion/derecha.png'); agregarMov(2)">Derecha</td>
                         </tr>
                         <tr> <td colspan="2"> &nbsp;</td></tr>
                         <tr>
-                            <td colspan="2" id="ejecutar" onclick="dibujarRobot()">ejecutar recorrido</td>
+                            <td colspan="2" id="ejecutar" onclick="dibujarRobot()">Ejecutar recorrido</td>
                         </tr>
                         <tr><td colspan="2">&nbsp;</td></tr>
                         <tr>
-                            <td id="reiniciar" onclick="reiniciar()" >reiniciar</td> 
-                            <td id="cargar" onclick="aleatorio()">cargar   </td>
+                            <td id="reiniciar" onclick="reiniciar()" >Reiniciar</td> 
+                            
+                             <td id="cargar" onclick="mostrarIntentos()">Historial</td>
                         </tr>
                     </table>
                 </div>
@@ -91,6 +94,45 @@
 
         </main>
         <!-- ventana para mostrar mensajes -->
-        <div id="mensaje-juego">este mensaje pronto no se vera </div>
+        <div id="mensaje-juego"></div>
+        <div id ="intentos">
+            <h1>Historial de intentos</h1>
+            <table id="intentosTBL" border="1">
+                <tr>
+                    <tr>
+                        <th>No. </th>
+                        <th>Inicio</th>
+                        <th>Final</th>
+                        <th>Duracion</th>
+                        <th>Resultado</th>
+                    </tr>
+                </tr>
+            </table>
+            <br><br>
+
+            <button onclick="cerrarHistorial()" >Cerrar historial</button>
+        </div>
+            <div id="modal-ayuda" class="modal-ayuda oculto" role="dialog" aria-modal="true">
+                <div class="modal-ayuda-contenido">
+                    <div class="modal-ayuda-header">
+                    <h2>¿CÓMO JUGAR?</h2>
+                    <button id="cerrar-ayuda" class="btn-cerrar-ayuda" aria-label="Cerrar">✕</button>
+                    </div>
+
+                    <div class="modal-ayuda-cuerpo">
+                    <p class="descripcion-juego">
+                        Ayuda a <strong>Guali</strong>, nuestra tortuga exploradora, a navegar por el tablero hasta alcanzar las figuras geométricas.
+                    </p>
+
+                    <h3>Instrucciones</h3>
+                    <ul class="lista-instrucciones">
+                        <li><strong>Programa la ruta:</strong> Usa <strong>avanzar</strong>, <strong>izquierda</strong> y <strong>derecha</strong> para agregar pasos a tu secuencia.</li>
+                        <li><strong>Ejecuta:</strong> Presiona <strong>ejecutar recorrido</strong> para que Guali siga tus órdenes en orden.</li>
+                        <li><strong>Reinicia:</strong> Usa <strong>reiniciar</strong> para limpiar tus pasos.</li>
+                        <li><strong>Historial:</strong> Usalo para visualizar tu historial de intentos.</li>
+                    </ul>
+                    </div>
+                </div>
+            </div>
     </body>
 </html>

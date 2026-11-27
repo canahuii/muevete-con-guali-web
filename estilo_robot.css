@@ -1,147 +1,185 @@
-*{padding: 0; margin: 0;}
+*{padding: 0; margin: 0; box-sizing: border-box;}
+:root {
+    --verde-claro:    #587a38;  
+    --verde-vivo:    #427611; 
+
+    --verde-petroleo: #0f5257;  /* Fondo y robot */
+    --verde-oscuro:   #0a3b3f;  /* Barra superior */
+    --crema:          #f3e5b5;  /* Tablero y fondos de tarjetas */
+    --crema-claro:    #faf3dd;  /* Interior de paneles */
+    --carmesi:        #8b0000;  /* Cabeceras y reiniciar */
+    --rojo-ladrillo:  #c02819;  /* Ejecutar recorrido y obstáculos */
+    --ocre:           rgb(204, 119, 34);  /* Izquierda / cargar / detalles */
+    --amarillo-vivo: rgb(230, 157, 25); 
+}
+
 body
 {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-}
-header
-{
-    background-color: turquoise;
-    text-align: center;
-    font-size: 3rem;
-    height: 60px;
+    min-height: 100vh;
+    /* min-width: 1080px; */
+    background-color: var(--verde-petroleo);
 }
 
+/* fomato para la cabecera de la pagina*/
+header {
+    background-color: var(--verde-oscuro);
+    border-bottom: 3px solid var(--ocre);
+    
+    color: var(--crema);  
+    font-size: 2rem;
+    font-weight: 600;
+
+    height: 60px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/*formato para la parte principal de la pagina*/
 main
 {
+    background-color: var(--verde-petroleo);
     display: flex;
     flex: 1;
-    background-color:darkcyan;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 20px;
+}
 
-}
-#controles, #cuadricula, #historial
+/*formato de tamaño para los paneles laterales */
+#controles, #historial
 {
-    /*overflow-y: auto;*/
-    width: 260px;
+    /* width: 260px;  */
+    width: 310px;
     flex-shrink: 0;
-    padding: 1.5 rem;
-    border-right: 2 px solid black;
 }
-#controles
-{
-    width: fit-content;
-    flex-shrink: 0;
-    padding: 1.5rem;
-    border-right: 2px solid black ;
-}
+
 
 #cuadricula
 {
-    flex: 1;
+    /* flex: 1; */
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: auto;
-    padding: 1rem;
-
+    /* padding: 1rem; */
 }
+
 #cuadricula table
 {
+    background-color: var(--crema);
+    border: 3px solid var(--verde-oscuro);
+
     border-collapse: collapse;
     table-layout: fixed; /*fuerza a todas las columnas a medir lo mismo*/
-    background-color: white;
-    color: white;
+    width: 500px;
+    height: 500px;
 }
 #cuadricula td
 {
-   /* width: 118px;
-    height: 118px;
-    min-width: 75px;
-    min-height: 75px;
-    border: 3px solid rgb(105, 10, 10);
+    border: 2px solid var(--verde-petroleo);
+    /* width: min(16vh, 11vw);
+    height: min(16vh, 11vw);  */
+    width: 100px;
+    height: 100px;
     text-align: center;
     vertical-align: middle;
     overflow: hidden;
-    box-sizing: border-box;*/
-    width: min(16vh, 11vw);
-    height: min(16vh, 11vw);
-    aspect-ratio: 1 / 1;
-    border: 3px solid rgb(105, 10, 10);
-    text-align: center;
-    vertical-align: middle;
-    overflow: hidden;
-    box-sizing: border-box;
+
 }
 
+
 /*tabla de controles*/
-caption
-{
-    border: 2px solid white;
-    background-color: black;
-    color: white;
+#controles caption {
+    background-color: var(--carmesi);
+    color: var(--crema);
+
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    padding: 8px;
+    border: 2px solid var(--crema);
+    border-bottom: 2px solid var(--ocre);
+    border-radius: 10px 10px 0 0;
+
 }
-#controles table{
+
+#controles table {
+    width: 100%;
+    table-layout: fixed;
     text-align: center;
-    padding: 2rem;
-    border: 2px solid white ;
-    background-color: rgb(0, 156, 26);
+    padding: 3rem;
+    background-color: var(--crema);
+    border: 2px solid var(--crema-claro);
+
+    border-radius: 0 0 12px 12px;
+    box-shadow: 
+        0 0 18px var(--verde-oscuro),
+        inset 0 0 22px rgba(0, 0, 0, 0.625);
 }
 
 
 
 #avanzar:hover, #izquierda:hover, #derecha:hover, #ejecutar:hover, #reiniciar:hover, #cargar:hover
 {
-    background-color: black;
-    color: white;
+    filter: brightness(1.2);
+    color: black;
+    border-color: var(--ocre);
+    cursor: pointer;
+    transform: translateY(-2px);
+    box-shadow: 5px 10px 0 black;
 }
 
 #avanzar:active, #izquierda:active, #derecha:active, #ejecutar:active, #reiniciar:active, #cargar:active
 {
-    background-color: violet;
-    color: black;
+    border-top-color: var(--verde-oscuro);
+    border-left-color: var(--verde-oscuro);
+    border-bottom-color: var(--ocre);
+    border-right-color: var(--ocre);
+    filter: brightness(0.85);
+    color: white;
+    box-shadow: 0 0 0 black;
+
+    transform: translateY(2px);
 }
 
 #avanzar, #izquierda, #derecha, #ejecutar, #reiniciar, #cargar
 {   
-    border-bottom: 2px solid rgb(2, 2, 2);
-    border-right: 2px solid rgb(0, 0, 0) ;
-    border-top: 1px solid  rgb(255, 255, 255) ;
-    border-left: 1px solid rgb(250, 250, 250);
+    border: 2px solid var(--verde-oscuro);
+    border-top-color: var(--ocre);
+    border-left-color: var(--ocre);
+    transition: all 0.075s ease;
+    width: 100%;
+    padding: 6px 10px;
 }
 
-#avanzar
-{
-    background-color: rgb(0, 255, 0);
-}
-#izquierda
-{
-    background-color: rgb(255, 238, 0);
-}
-#derecha
-{
-    background-color: blue;
-}
-#ejecutar
-{
-    background-color: rgb(17, 194, 120);
-}
-#reiniciar
-{
-    background-color: red;
-}
-#cargar
-{
-    background-color: bisque;
-}
+
+
+
+#avanzar   { background-color:var(--verde-vivo); color: var(--crema); border-radius: 7px; }
+#izquierda { background-color: var(--amarillo-vivo);           color: #ffffff; border-radius: 7px;}
+#derecha   { background-color: #2c6e73;               color: var(--crema); border-radius: 7px;}
+#ejecutar  { background-color: var(--rojo-ladrillo);  color: var(--crema); border-radius: 7px;}
+#reiniciar { background-color: var(--carmesi);        color: var(--crema); border-radius: 7px;}
+#cargar    { background-color: #6b5335;               color: var(--crema); border-radius: 7px;}
 
 /*fomato para la tabla de movimientos */
 #historial
 {
-   width: 280px;
+    padding: 0.75rem;
+    background-color: var(--crema);
+    border: 2px solid var(--verde-oscuro);
+    border-radius: 12px;
+    box-shadow: 
+        0 0 18px var(--verde-oscuro),
+        inset 0 0 22px rgba(0, 0, 0, 0.415);
+
     flex-shrink: 0;
-    padding: 1.5rem;
-    border-left: 3px solid black;
+
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -149,11 +187,15 @@ caption
     gap: 5px;
     
 }
+#historial table
+{   
+    border-collapse: collapse;
+}
 
 #historial td{
-    background-color: black;
-    color: white;
-    border: 2px solid black;
+    background-color: var(--crema-claro);
+    color: var(--verde-petroleo);
+    border: 2px solid var(--crema);
 }
 
 /*------------------------------------------------------------------*/
@@ -219,16 +261,16 @@ caption
     left: 50%;
     transform: translatex(-50%) translatey(20px);
 
-    background-color: #1e293b;
-    color: #ffffff;
-    padding: 14px 26px;
-    border-radius: 10px;
-    border: 5px solid #38bdf8;
+    background-color: var(--crema-claro);
+    color: var(--verde-petroleo);
+    padding: 16px 28px;
+    border-radius: 12px;
+    border: 5px solid var(--ocre);
 
     font-family: sans-serif;
     font-size: 18px;
     font-weight: bold;
-    box-shadow: 0 8px 20px rgba(13, 13, 13, 0.91);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
 
     opacity: 0;
     pointer-events: none; /**evita bloquear clics mientras esta oculto*/
@@ -239,5 +281,355 @@ caption
 #mensaje-juego.mostrar
 {
     opacity: 1;
-    transform: translateX(-50%) translateY(0);;
+    transform: translate(-50%, -50%);
+}
+/**--------------------------- ventana del historial--------------------------*/
+#intentos
+{
+    
+    text-align: center;
+
+    background-color: var(--crema-claro);
+    border: 2px solid var(--verde-oscuro);
+    color: var(--verde-oscuro);
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+
+    padding: 0 0 18px 0;
+    border-radius: 12px;
+    overflow: hidden;
+
+    font-family: sans-serif;
+    font-size: 16px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
+ 
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease; /*amima la transicion en 0.3s*/
+    z-index: 1600;
+
+}
+body:has(#intentos.mostrar) #mensaje-juego {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+#intentos.mostrar
+{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+}
+
+#intentosTBL
+{
+    margin: 0 20px 18px 20px;
+    background-color: var(--crema);
+    border: 2px solid var(--verde-oscuro);
+    border-collapse: collapse;
+    table-layout: fixed; /*para que no se deformen las celdas */
+}
+
+#intentosTBL td
+{
+    background-color:var(--crema-claro);
+    color:var(--verde-petroleo);
+    
+    width: 200px;
+    height: 25px;
+    min-width: 200px;
+    max-height: 25px;
+    padding: 7px 6px;
+
+    border: 1px solid var(--verde-petroleo);
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+
+}
+#intentosTBL th
+{
+    width: 200px;
+    height: 25px;
+    min-width: 200px;
+    max-height: 25px;
+    padding: 8px 6px;
+
+    background-color: var(--verde-oscuro);
+    color: var(--crema);
+    border: 1px solid var(--ocre);
+
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+
+}
+#intentos h1
+{
+    text-align: center;
+    background-color: var(--carmesi);
+    color: var(--crema);
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    margin: 0 0 16px 0;
+    border-bottom: 2px solid var(--ocre);
+}
+#intentosTBL th:first-child,
+#intentosTBL td:first-child
+{
+    width: 45px;
+    min-width: 45px;
+    height: 25px;
+    min-height: 25px;
+    text-align: center;
+    vertical-align: middle;
+}
+#intentos button
+{
+    
+    /* pointer-events: auto !important; */
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+
+    background-color: var(--carmesi);
+    color: var(--crema);
+
+    border: 2px solid var(--verde-oscuro);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: filter 0.1s ease, transform 0.1s ease;
+}
+#intentos button:hover
+{
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+    box-shadow: 5px 10px 0 black;
+    transition: all 0.2s ease;
+}
+
+#intentos button:active
+{
+    transform: translateY(2px);
+    box-shadow: 0 0 0;
+}
+
+/* ----------------------ventana final--------------------------------------- */
+/* Estado extra cuando la ventana muestra el fin del juego */
+#mensaje-juego.mensaje-final {
+    pointer-events: auto !important; /* Permite hacer clic en el botón */
+    padding: 24px 32px;
+    border-width: 4px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.75);
+    z-index: 1500;
+}
+
+.mensaje-final-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.mensaje-final-contenido p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--verde-oscuro );
+}
+
+.mensaje-final-contenido button {
+    pointer-events: auto !important;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color:var(--verde-claro);
+    color: var(--crema-claro);
+    border: 2px solid var(--verde-oscuro);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.1s ease;transition: filter 0.1s ease, transform 0.1s;
+}
+
+.mensaje-final-contenido button:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+    box-shadow: 5px 10px 0 black;
+    transition: all 0.2s ease;
+}
+.mensaje-final-contenido button:active
+{
+    transform: translateY(2px);
+    box-shadow: 0 0 0 black;
+}
+
+/* __________________________________________________*/
+/*estilo de los botones bloqueados*/
+.bloqueado {
+    pointer-events: none; /* Bloquea los clics en los <td> */
+    opacity: 0.5;         /* Los atenúa visualmente para indicar que están inactivos */
+    cursor: not-allowed;
+}
+
+/*resalta el movimiento actual al ejecutarse el recorrido*/
+.movimiento-activo
+{
+    background-color: #facc15 !important;
+    border: 3px solid #ef4444 !important;
+    transform: scale(1.1);
+    transition: all 0.2s ease;
+}
+/* _________________________________________________________________________ */
+/*formato para la ventana de ayuda */
+/* Asegura que el header permita posicionar el botón a la derecha */
+.encabezado-juego {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Botón redondo "?" en estilo dorado/ámbar */
+.btn-ayuda {
+  position: absolute;
+  right: 24px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #e69d19;
+  color: #0a3b3f;
+  border: 3px solid #f5eedc;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+  animation: pulsoAyuda 1.2s ease-out 0.4s 3; /* Espera 0.4s, pulsa 3 veces y se detiene */
+}
+
+.btn-ayuda:hover {
+  animation: none;
+  background-color: #f5ab1d;
+  transform: scale(1.06);
+
+}
+
+.btn-ayuda:active {
+  transform: translateY(2px);
+}
+
+/* Fondo oscuro del modal */
+.modal-ayuda {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(6, 36, 39, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-ayuda.oculto {
+  display: none;
+}
+
+/* Tarjeta crema idéntica a tu panel de movimientos */
+.modal-ayuda-contenido {
+  background-color: #f5eedc;
+  border: 4px solid #0a3b3f;
+  border-radius: 14px;
+  max-width: 460px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  color: #0a3b3f;
+  animation: aparecerModal 0.18s ease-out;
+}
+
+@keyframes aparecerModal {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Barra superior rojo vino igual a "TABLA DE MOVIMIENTOS" */
+.modal-ayuda-header {
+  background-color: #8e1b14;
+  color: #f5eedc;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #d69e2e;
+}
+
+.modal-ayuda-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.btn-cerrar-ayuda {
+  background: transparent;
+  border: none;
+  color: #f5eedc;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-cerrar-ayuda:hover {
+  color: #ffd149;
+}
+
+.modal-ayuda-cuerpo {
+  padding: 18px 22px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.descripcion-juego {
+  margin-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed rgba(10, 59, 63, 0.25);
+}
+
+.modal-ayuda-cuerpo h3 {
+  margin: 12px 0 8px 0;
+  font-size: 0.95rem;
+  color: #8e1b14;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.lista-instrucciones {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.lista-instrucciones li {
+  margin-bottom: 8px;
+}
+
+@keyframes pulsoAyuda {
+  0% {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(230, 157, 25, 0.85);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 0 12px rgba(230, 157, 25, 0);
+    transform: scale(1.1);
+  }
+  100% {
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(230, 157, 25, 0);
+    transform: scale(1);
+  }
 }

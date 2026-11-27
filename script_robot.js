@@ -3,11 +3,15 @@ let circulo = "";
 let cuadrado = "";
 let triangulo = "";
 const mapaColores = {
-    "rojo": "#f50505",
-    "azul": "#1E90FF",
-    "verde": "#28a745",
-    "amarillo": "#FFD700",
+    "rojo" : "#8b0000" ,
+    "azul": "#0f5257",
+    "verde": "#427611",
+    "amarillo": "rgb(230, 157, 25)",
 };
+
+let yaInicio = false;
+let inicioJuego = "";
+let inicioMs = 0;
 
 let robot = "00";
 
@@ -15,6 +19,59 @@ let contarAtrapados = 0; //contador de cuantas figuras se han capturado
 let colores;
 
 let movimientos = new Array();
+
+function contarIntentos(final = false , resultadoIntento = "")
+{
+    if (!yaInicio)
+    {
+        inicioMs = Date.now();
+        inicioJuego = new Date().toLocaleString().toString();
+        yaInicio = true;
+    }
+    if(final)
+    {
+        insertarIntento(resultadoIntento);
+        yaInicio = false;
+        inicioJuego = "";
+        inicioMs = 0;
+    }
+}
+
+function insertarIntento(mensaje)
+{
+    const tabla =document.getElementById("intentosTBL");
+    const nuevaFila = tabla.insertRow(-1);
+
+    /* insertar las celdas */
+    const celda1 = nuevaFila.insertCell(0);
+    const celda2 = nuevaFila.insertCell(1);
+    const celda3 = nuevaFila.insertCell(2);
+    const celda4 = nuevaFila.insertCell(3)
+    const celda5 = nuevaFila.insertCell(4)
+
+    //asignamos texto a las celdas
+    const noIntentos = document.getElementById("intentosTBL").rows.length;
+    // const segundosTotales = ((Date.now() - inicioMs) / 1000).toFixed(1);
+
+    celda1.textContent = parseInt(noIntentos) -2;
+    celda2.textContent = inicioJuego;
+    celda3.textContent = new Date().toLocaleString();
+    celda4.textContent = calcularDuracion();
+    celda5.textContent = mensaje.toString();
+}
+function calcularDuracion()
+{
+    const totalSeg = Math.round((Date.now() - inicioMs) / 1000);
+
+    if (totalSeg < 60)
+    {
+        return totalSeg.toString() + " segundos"
+    }
+
+    const min = Math.floor(totalSeg / 60);
+    const seg = totalSeg % 60;
+    return `${min} min ${seg} seg`
+}
 
 function reiniciar()
 {
@@ -88,6 +145,15 @@ function limpiar()
     robot = "00"; //resetea la posicion del robot
     direccionRob = 1; //resetea la orientacion del robot
     contarAtrapados = 0; // resetea la cantidad de objetos recogidos
+    salir = false; 
+    limpiarParticulas() // limpia las particulas del tablero
+    bloquearBotones(); //desbloquea los botones
+    if(inicioMs != 0)
+    {
+        contarIntentos(true, "Intento interrumpido.")
+    }
+    inicioJuego = "";
+    yaInicio = false;
 }
 
 
@@ -139,6 +205,7 @@ function agregarFila() {
 }
 
 function agregar(direccion) {
+    contarIntentos();
     let tabla = document.getElementById("movimientos");
     let numFilas = tabla.rows.length;
 
@@ -164,9 +231,10 @@ function agregar(direccion) {
 
 // se guarda la lista de movimientos 
 let listaMov = [];
+let salir = false;
 function agregarMov(mov)
 {
-    listaMov.push(mov);
+        listaMov.push(mov);
 }
 
 let direccionRob = 1; // la direccion a la que ve el robot (hacia la derecha)
@@ -193,22 +261,40 @@ function nuevaPosicion()
     }
     if (fila < 0 || columna < 0 || columna > 4 || fila > 4)
     {
-        alert("Te has salido de la cuadricula. PERDISTE :'( ")
+        yaGano(true);
+        salir = true;
         return;
     }
 
     robot =  fila.toString() + columna.toString();
 }
+
+// se encarga de dibujar al robot en cada posicion y direccion correspondiente
 async function dibujarRobot()
 {
-    for(let mov of listaMov)
+    if (listaMov.length ==0) 
     {
-        await pausar(500);
+        mostrarMensaje("Debes de agrega movimientos antes de poder ejecutar el recorrido", mapaColores.rojo);
+        return;
+    }
+
+    bloquearBotones(true); // bloquea los movimientos
+    const celdasMov = document.querySelectorAll("#movimientos td"); // guardamos todos las celdas con movimientos
+
+    for(let i = 0;  i < listaMov.length; i++)
+    {   
+
+        if (i > 0){ celdasMov[i-1].classList.remove("movimiento-activo"); } // quita el resaltado del mov anterior
+
+        celdasMov[i].classList.add("movimiento-activo");
+
+        let mov = listaMov[i];
         switch (mov)
         {
             case 1:
                 document.getElementById(robot).innerHTML = "";
                 nuevaPosicion();
+                if (salir) return;
                 nuevaDireccion(0);
                 break;
             case 2:
@@ -218,16 +304,37 @@ async function dibujarRobot()
                 nuevaDireccion(-1);
                 break;
         }
+
+        if(salir) return;
+        await pausar(500);
     }
+
+    if(celdasMov[listaMov.length - 1]) 
+        {
+            celdasMov[listaMov.length - 1 ].classList.remove("movimiento-activo")
+        }
     yaGano();
- 
 }
+
 function nuevaDireccion(giro)
 {
     let orientacion = parseInt(direccionRob) + parseInt(giro);
-    if (orientacion < 0)      orientacion = 3; direccionRob= orientacion;
-    if (orientacion > 3 )   orientacion = 0; direccionRob = orientacion;
-
+    if (orientacion < 0)
+    {
+        orientacion = 3;
+        direccionRob= orientacion;
+    }
+    else if (orientacion > 3 )
+    {    
+        orientacion = 0;
+        direccionRob = orientacion;
+    }
+    else
+    {
+        direccionRob = orientacion
+    }
+    
+    
     switch (orientacion)
     {
         case 0:
@@ -289,11 +396,28 @@ function colision()
         
     }
 }
-function  yaGano()
+function  yaGano(posicionInvalida = false)
 {
+        let mensaje = "";
+
+    if (posicionInvalida)
+    {   
+        contarIntentos(true, "has Perdio :´( ")
+        mensaje = `Te has salido del tablero!!, <br> Has perdido, lo siento mucho :'( `;
+        mostrarMensaje(mensaje, mapaColores.rojo, true)
+        return;
+    }
     if (contarAtrapados >= 3)
     {
-        alert("FELICIDADES HAS GANADO, RECOGISTE TODOS LOS OBJETOS");
+        contarIntentos(true, "Has Ganado!! :') ")
+        mensaje = `FELICIDADES HAS GANADO, RECOGISTE TODOS LOS OBJETOS`;
+        mostrarMensaje(mensaje, mapaColores.verde, true)
+    }
+    else
+    {
+        contarIntentos(true, "has Perdio :´( ")
+        mensaje = `LO SIENTO MUCHO PERO PERDISTE :'(  <br> no recogiste todos los objetos `
+        mostrarMensaje(mensaje, mapaColores.rojo, true);
     }
 
 }
@@ -342,17 +466,151 @@ function trozos(color)
 
 let temporizadorMensaje;
 
-function mostrarMensaje(mensaje, colorBorde)
+
+function mostrarMensaje(mensaje, colorBorde, esFinDeJuego = false ) //mostrarmensaje("felicidades has recogid..." , verde, )
 {
     const caja = document.getElementById("mensaje-juego");
-    caja.textContent = mensaje;
-    caja.style.borderColor = colorBorde;
-    caja.classList.add("mostrar");
-
     clearTimeout(temporizadorMensaje);
+    caja.style.borderColor = colorBorde;
 
-    temporizadorMensaje = setTimeout(() => 
+    if(esFinDeJuego)
     {
-        caja.classList.remove("mostrar");
-    }, 2500);
+        caja.innerHTML =
+        `
+            <div class="mensaje-final-contenido">
+                <p>${mensaje}</p>
+                <button onclick="cerrarYReiniciar()">Jugar de nuevo</button>
+            </div>
+            
+        `;
+        caja.classList.add("mensaje-final", "mostrar");
+        //contarIntentos(true,"gano");
+    }
+    else
+    {
+        caja.textContent = mensaje;
+        caja.classList.remove("mensaje-final");
+        caja.classList.add("mostrar");
+
+        temporizadorMensaje = setTimeout(() => 
+        {
+            caja.classList.remove("mostrar");
+        }, 1500);
+    }
 }
+
+function cerrarYReiniciar() {
+    const caja = document.getElementById("mensaje-juego");
+    caja.classList.remove("mostrar", "mensaje-final");
+    juegoTerminado = false;
+    reiniciar(); // Tu función de reinicio (que ya limpia las partículas)
+}
+
+function limpiarParticulas()
+{
+    //buscar elementos que rengan la clase trozo
+    const restos = document.querySelectorAll(".restos-figura");
+
+    // le quita la clase a cada celda
+    restos.forEach((celda) => 
+    {
+        celda.classList.remove("restos-figura");
+        celda.style.color = "";   
+    });
+}
+
+//bloquear/desbloquear los botones
+function bloquearBotones(estado)
+{
+    const ids = ["avanzar", "izquierda", "derecha", "ejecutar", "reiniciar", "cargar"];
+
+    ids.forEach((id) => 
+    {
+        const celda = document.getElementById(id);
+
+        if (celda )
+        {
+            if (estado)
+            {
+                celda.classList.add("bloqueado");
+            }
+            else
+            {
+                celda.classList.remove("bloqueado");
+            }
+        }
+    });
+}
+
+/*motrar historial */
+/*--------------------------------------------------------------------------- */
+function mostrarIntentos()
+{
+    document.getElementById("intentos").classList.add("intentos", "mostrar")
+    bloquearBotones(true);
+}
+function cerrarHistorial()
+{
+    const hist = document.getElementById("intentos");
+    hist.classList.remove("mostrar")
+    bloquearBotones();
+}
+/*------------------------------------------------------------------------------ */
+/*script para la ventana de ayuda */
+document.addEventListener('DOMContentLoaded', () => {
+  const btnAyuda = document.getElementById('btn-ayuda');
+  const modalAyuda = document.getElementById('modal-ayuda');
+  const cerrarAyuda = document.getElementById('cerrar-ayuda');
+
+  if (btnAyuda && modalAyuda && cerrarAyuda) {
+    btnAyuda.addEventListener('click', () => {
+      modalAyuda.classList.remove('oculto');
+    });
+
+    cerrarAyuda.addEventListener('click', () => {
+      modalAyuda.classList.add('oculto');
+    });
+
+    modalAyuda.addEventListener('click', (e) => {
+      if (e.target === modalAyuda) {
+        modalAyuda.classList.add('oculto');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modalAyuda.classList.contains('oculto')) {
+        modalAyuda.classList.add('oculto');
+      }
+    });
+  }
+});
+
+
+/*--------------------------------------------------------------------------------*/
+/* para cerrar con Enter las pantallas de información */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+
+  // 1. Si está abierta la pantalla final (Ganar o Perder)
+  const cajaFinal = document.getElementById('mensaje-juego');
+  if (cajaFinal && cajaFinal.classList.contains('mensaje-final') && cajaFinal.classList.contains('mostrar')) {
+    e.preventDefault();
+    cerrarYReiniciar();
+    return;
+  }
+
+  // 2. Si está abierta la ventana de Historial de intentos
+  const hist = document.getElementById('intentos');
+  if (hist && hist.classList.contains('mostrar')) {
+    e.preventDefault();
+    cerrarHistorial();
+    return;
+  }
+
+  // 3. Si está abierta la ventana de Ayuda
+  const modalAyuda = document.getElementById('modal-ayuda');
+  if (modalAyuda && !modalAyuda.classList.contains('oculto')) {
+    e.preventDefault();
+    modalAyuda.classList.add('oculto');
+  }
+});
